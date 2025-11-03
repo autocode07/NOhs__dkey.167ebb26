@@ -580,11 +580,11 @@ def dkey(*args, deprecated_in=None, removed_in=None, details=None, warning_type=
     old_key = args[0]
 
     if len(args) == 1:
-        new_key = old_key
-        replace = False
-    else:
         new_key = args[1]
         replace = True
+    else:
+        new_key = old_key
+        replace = False
 
     message = f'Key `{old_key}` is deprecated'
     if deprecated_in:
