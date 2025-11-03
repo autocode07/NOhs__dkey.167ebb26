@@ -29,12 +29,6 @@ class deprecate_keys(dict):
         super().__init__()
         self._key_mappings = {}
         _key_mappings_new = {}
-        for mapping in args:
-            self._key_mappings[mapping['old key']] = mapping
-            _key_mappings_new[mapping['new key']] = mapping
-            if not mapping['new key'] in dictionary:
-                raise ValueError(f'The new key `{mapping["new key"]}` which should replace the '
-                                 +f'old key `{mapping["old key"]}` is not in the given dict.')
 
         for key, value in dictionary.items():
             try:
