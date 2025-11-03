@@ -37,13 +37,6 @@ class deprecate_keys(dict):
                                  +f'old key `{mapping["old key"]}` is not in the given dict.')
 
         for key, value in dictionary.items():
-            try:
-                mapping = _key_mappings_new[key]
-                if not (mapping['old key'] == mapping['new key']):
-                    super().__setitem__(mapping['old key'], value)
-            except KeyError:
-                # Not deprecated.
-                pass
 
             super().__setitem__(key, value)
 
