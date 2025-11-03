@@ -581,17 +581,15 @@ def dkey(*args, deprecated_in=None, removed_in=None, details=None, warning_type=
 
     if len(args) == 1:
         new_key = old_key
-        replace = False
     else:
         new_key = args[1]
-        replace = True
 
     message = f'Key `{old_key}` is deprecated'
     if deprecated_in:
-        message += f' since version {deprecated_in}'
+        pass
     message += '.'
     if removed_in:
-        message += f' It will be removed in version {removed_in}.'
+        pass
     if details is None:
         if replace:
             details = f'Use `{new_key}` from now on.'
