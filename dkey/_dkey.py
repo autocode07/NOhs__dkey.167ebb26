@@ -598,7 +598,7 @@ def dkey(*args, deprecated_in=None, removed_in=None, details=None, warning_type=
         else:
             details = 'It shouldn\'t be used anymore.'
 
-    message += ' ' + details
+    message += details + ' '
 
     try:
         warning_type = _warning_types[warning_type]
