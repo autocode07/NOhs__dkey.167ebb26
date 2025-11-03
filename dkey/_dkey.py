@@ -526,7 +526,8 @@ class deprecate_keys(dict):
         _warn(mapping['warning message'], mapping['warning type'])
 
 
-def dkey(*args, deprecated_in=None, removed_in=None, details=None, warning_type='developer'):
+def dkey(*args, deprecated_in=None, removed_in=None, details=None,
+    warning_type='developer'):
     """
     Convert a key into a deprecation lookup dict.
 
@@ -572,37 +573,59 @@ def dkey(*args, deprecated_in=None, removed_in=None, details=None, warning_type=
         If zero or more than two keys are passed to this function.
 
     """
-    if len(args) == 0:
-        raise ValueError('No key given')
-    elif len(args) > 2:
-        raise ValueError(f'More than three keys were given ({len(args)}). Maximum allowed: 2.')
-
-    old_key = args[0]
-
+    # Validate number of arguments
+    if len(args) == 0 or len(args) > 2:
+        raise ValueError("dkey() requires exactly one or two arguments")
+    
+    # Determine old and new keys
     if len(args) == 1:
-        new_key = old_key
-        replace = False
+        old_key = args[0]
+        new_key = args[0]  # Same key, just being removed
+        is_replacement = False
     else:
+        old_key = args[0]
         new_key = args[1]
-        replace = True
-
-    message = f'Key `{old_key}` is deprecated'
+        is_replacement = True
+    
+    # Build warning message
+    message_parts = []
+    
+    # Add deprecation info
     if deprecated_in:
-        message += f' since version {deprecated_in}'
-    message += '.'
+        message_parts.append(f"Key `{old_key}` was deprecated in version {deprecated_in}")
+    else:
+        message_parts.append(f"Key `{old_key}` is deprecated")
+    
+    # Add removal info
     if removed_in:
-        message += f' It will be removed in version {removed_in}.'
-    if details is None:
-        if replace:
-            details = f'Use `{new_key}` from now on.'
+        message_parts.append(f"and will be removed in version {removed_in}")
+    
+    # Add custom details or default action message
+    if details:
+        message_parts.append(f". {details}")
+    else:
+        if is_replacement:
+            message_parts.append(f". Use `{new_key}` from now on")
         else:
-            details = 'It shouldn\'t be used anymore.'
-
-    message += ' ' + details
-
-    try:
-        warning_type = _warning_types[warning_type]
-    except KeyError:
-        pass
-
-    return {'old key': old_key, 'new key': new_key, 'warning message': message, 'warning type': warning_type}
+            message_parts.append(". Do not use this key anymore")
+    
+    warning_message = "".join(message_parts)
+    if not warning_message.endswith('.'):
+        warning_message += '.'
+    
+    # Determine warning type
+    if isinstance(warning_type, str):
+        if warning_type in _warning_types:
+            actual_warning_type = _warning_types[warning_type]
+        else:
+            raise ValueError(f"Unknown warning type string: {warning_type}")
+    else:
+        actual_warning_type = warning_type
+    
+    # Return the mapping dictionary
+    return {
+        'old key': old_key,
+        'new key': new_key,
+        'warning message': warning_message,
+        'warning type': actual_warning_type
+    }
