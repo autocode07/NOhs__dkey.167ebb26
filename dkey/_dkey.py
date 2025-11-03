@@ -6,7 +6,7 @@ _warning_types = {'developer': DeprecationWarning, 'end user': FutureWarning}
 
 _DEFAULT = object()
 
-class deprecate_keys(dict):
+class deprecate_keys():
     """Wrapper for dicts that allows to set certain keys as deprecated."""
 
     def __init__(self, dictionary, *args):
